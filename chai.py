@@ -82,3 +82,77 @@ def heat_wave(temps):
 # Output: (40, 1) -> (Remaining budget, bills paid)
 def calculate_remaining(budget, expenses):
     return (budget, 0)
+
+# 11. THE TRANSACTION RECONCILER
+# Scenario: Compare a bank statement list to a company's internal ledger.
+# Return a list of transaction IDs that are in the ledger but MISSING from the bank statement.
+# Input: bank = [101, 102, 105], ledger = [{"id": 101}, {"id": 102}, {"id": 103}, {"id": 105}]
+# Output: [103]
+def reconcile_transactions(bank, ledger):
+    return []
+
+# 12. THE NESTED KEY EXTRACTOR
+# Scenario: Extract a specific key from a deeply nested config, but return a default if any part is missing.
+# Input: data = {"server": {"auth": {"type": "OAuth"}}}, path = ["server", "auth", "type"]
+# Output: "OAuth" | If path was ["server", "port"], Output: "Not Found"
+def deep_get(data, path):
+    return "Not Found"
+
+# 13. THE OVERLAPPING SHIFT DETECTOR
+# Scenario: A nurse scheduling app. A conflict occurs if a new shift starts before the previous one ends.
+# Input: [(9, 12), (11, 14), (15, 17)]  (Format: (start_hour, end_hour))
+# Output: True (because 11 is less than 12)
+def has_scheduling_conflict(shifts):
+    return False
+
+# 14. THE JSON FLATTENER (Simplified)
+# Scenario: Convert a dict with list values into a flat list of pairs.
+# Input: {"Red": ["Apple", "Cherry"], "Yellow": ["Banana"]}
+# Output: [("Red", "Apple"), ("Red", "Cherry"), ("Yellow", "Banana")]
+def flatten_inventory(data):
+    return []
+
+# 15. THE IDEMPOTENT API LOGGER
+# Scenario: Log API calls, but if the same 'request_id' is seen twice, ignore the second one.
+# However, if the 'status' is 500, you MUST keep it even if it's a duplicate.
+# Input: [{"id": "a", "status": 200}, {"id": "a", "status": 200}, {"id": "b", "status": 500}, {"id": "b", "status": 500}]
+# Output: [{"id": "a", "status": 200}, {"id": "b", "status": 500}, {"id": "b", "status": 500}]
+def smart_log(entries):
+    return []
+
+# 16. THE COMPOSITE KEY GROUPER
+# Scenario: Group sales by both 'city' and 'product'.
+# Input: [{"city": "NY", "prod": "Hat", "amt": 10}, {"city": "NY", "prod": "Hat", "amt": 5}]
+# Output: {("NY", "Hat"): 15}
+def group_sales(sales):
+    return {}
+
+# 17. THE DEPENDENCY RESOLVER
+# Scenario: Determine if a task can be started. A task can start only if all its 'deps' are 'done'.
+# Input: task_deps = ["Auth", "Database"], statuses = {"Auth": "done", "Database": "pending"}
+# Output: False
+def can_start(task_deps, statuses):
+    return False
+
+# 18. THE TIME-SERIES GAP FINDER
+# Scenario: Data arrives in 10-minute intervals (0, 10, 20...). Find the missing timestamps.
+# Input: [0, 10, 30, 40, 60], expected_step = 10
+# Output: [20, 50]
+def find_gaps(timestamps, step):
+    return []
+
+# 19. THE HIERARCHICAL ROLLUP
+# Scenario: Sum the total weight of a shipment including sub-packages.
+# Input: {"weight": 10, "sub_pkgs": [{"weight": 5}, {"weight": 2}]}
+# Output: 17
+def total_shipment_weight(pkg):
+    # This tests basic recursive logic or nested loop depth
+    return 0
+
+# 20. THE PERMISSION MASK
+# Scenario: A user has a list of 'roles'. Each role has a list of 'perms'. 
+# Return a unique set of all permissions the user has.
+# Input: {"roles": [{"name": "admin", "perms": ["read", "write"]}, {"name": "staff", "perms": ["read"]}]}
+# Output: {"read", "write"}
+def get_all_permissions(user_data):
+    return set()

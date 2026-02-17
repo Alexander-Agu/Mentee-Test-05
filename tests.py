@@ -59,6 +59,30 @@ class TestLogic(unittest.TestCase):
         self.assertEqual(calculate_remaining(100, [60, 50, 10]), (40, 1))
         # Can pay nothing
         self.assertEqual(calculate_remaining(10, [50, 60]), (10, 0))
+    
+    def test_reconciler(self):
+        self.assertEqual(reconcile_transactions([1], [{"id": 1}, {"id": 2}]), [2])
+
+    def test_deep_get(self):
+        data = {"a": {"b": 1}}
+        self.assertEqual(deep_get(data, ["a", "b"]), 1)
+        self.assertEqual(deep_get(data, ["a", "c"]), "Not Found")
+
+    def test_conflicts(self):
+        self.assertTrue(has_scheduling_conflict([(9, 12), (11, 14)]))
+        self.assertFalse(has_scheduling_conflict([(9, 10), (11, 12)]))
+
+    def test_smart_log(self):
+        data = [{"id": 1, "status": 200}, {"id": 1, "status": 200}, {"id": 2, "status": 500}, {"id": 2, "status": 500}]
+        result = smart_log(data)
+        self.assertEqual(len(result), 3)
+
+    def test_gaps(self):
+        self.assertEqual(find_gaps([0, 10, 30], 10), [20])
+
+    def test_weight(self):
+        data = {"weight": 10, "sub_pkgs": [{"weight": 5}]}
+        self.assertEqual(total_shipment_weight(data), 15)
 
 if __name__ == "__main__":
     unittest.main()
